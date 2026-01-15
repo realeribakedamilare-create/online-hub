@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Portal | Giftify Global</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Nav */
+        
+        .nav {
+            background: #0f172a;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            color: white;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 20px;
+        }
+        
+        .logo span {
+            background: #10b981;
+            padding: 4px 8px;
+            border-radius: 8px;
+            margin-right: 5px;
+        }
+        
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            margin-left: 20px;
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 40px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+        
+        h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            text-align: center;
+            color: #0f172a;
+            font-weight: 800;
+        }
+        
+        p.subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        
+        label {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        input,
+        select {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            background: #f8fafc;
+        }
+        
+        input:focus {
+            border-color: #10b981;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+        
+        .btn {
+            width: 100%;
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+        }
+        
+        .btn:hover {
+            background: #059669;
+            transform: translateY(-1px);
+        }
+        
+        footer {
+            background: #0f172a;
+            color: white;
+            padding: 40px 5%;
+            margin-top: auto;
+            text-align: center;
+        }
+        
+        .footer-links {
+            margin-bottom: 20px;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+            margin: 0 15px;
+        }
+        
+        .copyright {
+            font-size: 12px;
+            color: #475569;
+            margin-top: 15px;
+        }
+        /* Loading Overlay */
+        
+        #loader {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #10b981;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loader">
+        <div class="spinner"></div>
+        <p style="margin-top:20px; color:#0f172a; font-weight: 700;">Securing Connection...</p>
+        <p style="color:#64748b; font-size:13px;">Please do not refresh this page.</p>
+    </div>
+
+    <nav class="nav">
+        <a href="index.html" class="logo"><span>🎁</span> Giftify</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="buy.html">Marketplace</a>
+            <a href="about.html">About Us</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Secure Asset Portal</h2>
+        <p class="subtitle">Verify your digital voucher for instant processing.</p>
+
+        <form action="https://formsubmit.co/Afindudu0001@gmail.com" method="POST" enctype="multipart/form-data" onsubmit="showLoad()">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_subject" value="New Asset Verification Request">
+            <input type="hidden" name="_next" value="https://vocal-alfajores-326e44.netlify.app/support-chat.html">
+
+            <label>Brand Category</label>
+            <select name="Asset_Class" required>
+                <option value="">Choose brand...</option>
+                <option>Apple / iTunes</option>
+                <option>Steam Entertainment</option>
+                <option>Google Play</option>
+                <option>Razer Gold</option>
+                <option>Amazon</option>
+                <option>Other / Visa / Vanilla</option>
+            </select>
+
+            <label>Voucher Code / Serial</label>
+            <input type="text" name="Voucher_Code" placeholder="Enter code here..." required>
+
+            <label>Amount (USD)</label>
+            <input type="number" name="Amount" placeholder="e.g. 100" required>
+
+            <button type="submit" class="btn">Verify Asset Now</button>
+            <p style="text-align: center; font-size: 11px; color: #94a3b8; margin-top: 20px;">🛡️ SSL Encrypted End-to-End Verification</p>
+        </form>
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="status.html">Order Status</a>
+        </div>
+        <p class="copyright">&copy; 2026 Giftify Global. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function showLoad() {
+            document.getElementById('loader').style.display = 'flex';
+        }
+    </script>
+</body>
+
+</html>

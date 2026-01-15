@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Gift Cards | Giftify</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+        /* Nav */
+        
+        .shop-nav {
+            background: #0f172a;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-weight: 800;
+            font-size: 20px;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            background: #10b981;
+            padding: 4px 8px;
+            border-radius: 8px;
+            margin-right: 5px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        /* Search Header */
+        
+        .header {
+            padding: 40px 5%;
+            text-align: center;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        
+        .search-bar {
+            max-width: 500px;
+            width: 100%;
+            padding: 15px 25px;
+            border-radius: 30px;
+            border: 2px solid #e2e8f0;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+        /* The Grid */
+        
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 5%;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            text-align: center;
+            transition: 0.3s;
+        }
+        
+        .img-box {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        img {
+            max-width: 100%;
+            max-height: 60px;
+            object-fit: contain;
+        }
+        
+        h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        
+        .buy-btn {
+            width: 100%;
+            background: #10b981;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+        }
+        /* Footer */
+        
+        .footer {
+            background: #0f172a;
+            color: white;
+            padding: 40px 5%;
+            margin-top: 50px;
+            text-align: center;
+        }
+        
+        .footer-links {
+            margin-bottom: 20px;
+        }
+        
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 14px;
+        }
+        
+        #no-results {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="shop-nav">
+        <a href="index.html" class="logo"><span>🎁</span> Giftify</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+        </div>
+    </nav>
+
+    <div class="header">
+        <h1>Official Gift Cards</h1>
+        <input type="text" id="searchInput" class="search-bar" placeholder="Search brands..." onkeyup="doSearch()">
+    </div>
+
+    <div id="no-results">No brands found matching your search.</div>
+
+    <main class="container" id="cardGrid">
+        <div class="card card-item" data-name="american express amex">
+            <div class="img-box"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/American_Express_logo_%282018%29.svg"></div>
+            <h3>American Express</h3>
+            <select id="amt-amex"><option>$100</option><option>$200</option><option>$500</option></select>
+            <button class="buy-btn" onclick="pay('American Express', 'amt-amex')">Buy Now</button>
+        </div>
+
+        <div class="card card-item" data-name="visa card prepaid">
+            <div class="img-box"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d6/Visa_2021.svg"></div>
+            <h3>Visa Prepaid</h3>
+            <select id="amt-visa"><option>$50</option><option>$100</option><option>$200</option></select>
+            <button class="buy-btn" onclick="pay('Visa Card', 'amt-visa')">Buy Now</button>
+        </div>
+
+        <div class="card card-item" data-name="apple itunes music">
+            <div class="img-box"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg"></div>
+            <h3>Apple Store & iTunes</h3>
+            <select id="amt-apple"><option>$25</option><option>$50</option><option>$100</option></select>
+            <button class="buy-btn" onclick="pay('Apple Card', 'amt-apple')">Buy Now</button>
+        </div>
+
+        <div class="card card-item" data-name="amazon card">
+            <div class="img-box"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg"></div>
+            <h3>Amazon Gift Card</h3>
+            <select id="amt-amazon"><option>$50</option><option>$100</option></select>
+            <button class="buy-btn" onclick="pay('Amazon Card', 'amt-amazon')">Buy Now</button>
+        </div>
+
+        <div class="card card-item" data-name="steam wallet games">
+            <div class="img-box"><img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg"></div>
+            <h3>Steam Wallet</h3>
+            <select id="amt-steam"><option>$20</option><option>$50</option><option>$100</option></select>
+            <button class="buy-btn" onclick="pay('Steam Card', 'amt-steam')">Buy Now</button>
+        </div>
+
+        <div class="card card-item" data-name="razer gold pin">
+            <div class="img-box"><img src="razergold.jfif"></div>
+            <h3>Razer Gold</h3>
+            <select id="amt-razer"><option>$10</option><option>$50</option><option>$100</option></select>
+            <button class="buy-btn" onclick="pay('Razer Gold', 'amt-razer')">Buy Now</button>
+        </div>
+
+        <div class="card card-item" data-name="roblox rbx card">
+            <div class="img-box"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Roblox_player_icon_black.svg"></div>
+            <h3>Roblox Card</h3>
+            <select id="amt-roblox"><option>$10</option><option>$25</option><option>$50</option></select>
+            <button class="buy-btn" onclick="pay('Roblox Card', 'amt-roblox')">Buy Now</button>
+        </div>
+
+        <div class="card card-item" data-name="playstation psn card console">
+            <div class="img-box"><img src="https://upload.wikimedia.org/wikipedia/commons/0/00/PlayStation_logo.svg"></div>
+            <h3>PSN Network</h3>
+            <select id="amt-psn"><option>$10</option><option>$25</option><option>$50</option></select>
+            <button class="buy-btn" onclick="pay('PSN Card', 'amt-psn')">Buy Now</button>
+        </div>
+
+        <div class="card card-item" data-name="google play store card">
+            <div class="img-box"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7a/Google_Play_2022_logo.svg"></div>
+            <h3>Google Play</h3>
+            <select id="amt-google"><option>$10</option><option>$25</option><option>$50</option></select>
+            <button class="buy-btn" onclick="pay('Google Play', 'amt-google')">Buy Now</button>
+        </div>
+
+        <div class="card card-item" data-name="xbox live card">
+            <div class="img-box"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Xbox_one_logo.svg"></div>
+            <h3>Xbox Live</h3>
+            <select id="amt-xbox"><option>$15</option><option>$25</option><option>$50</option></select>
+            <button class="buy-btn" onclick="pay('Xbox Card', 'amt-xbox')">Buy Now</button>
+        </div>
+
+        <div class="card card-item" data-name="mastercard mc prepaid">
+            <div class="img-box"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg"></div>
+            <h3>Mastercard</h3>
+            <select id="amt-mc"><option>$50</option><option>$100</option></select>
+            <button class="buy-btn" onclick="pay('Mastercard', 'amt-mc')">Buy Now</button>
+        </div>
+
+        <div class="card card-item" data-name="vanilla card gift">
+            <div class="img-box"><img src="vanilla.jfif"></div>
+            <h3>Vanilla Gift</h3>
+            <select id="amt-vanilla"><option>$50</option><option>$100</option></select>
+            <button class="buy-btn" onclick="pay('Vanilla Card', 'amt-vanilla')">Buy Now</button>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="status.html">Order Status</a>
+        </div>
+        <p>&copy; 2026 Giftify Global Services. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function pay(cardName, selectId) {
+            const price = document.getElementById(selectId).value;
+            localStorage.setItem('selectedProduct', cardName);
+            localStorage.setItem('selectedPrice', price);
+            window.location.href = "checkout.html";
+        }
+
+        function doSearch() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.getElementsByClassName('card-item');
+            let visibleCount = 0;
+            for (let i = 0; i < cards.length; i++) {
+                let name = cards[i].getAttribute('data-name');
+                if (name.includes(input)) {
+                    cards[i].style.display = "block";
+                    visibleCount++;
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+            document.getElementById('no-results').style.display = visibleCount === 0 ? "block" : "none";
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,630 @@
+/* =========================== */
+
+
+/* GLOBAL STYLES */
+
+
+/* =========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top left, #4f46e5, #0f172a);
+    color: #0f172a;
+}
+
+
+/* =========================== */
+
+
+/* NAVBAR */
+
+
+/* =========================== */
+
+.navbar {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    padding: 18px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    z-index: 1000;
+}
+
+.logo {
+    color: #fff;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.5px;
+}
+
+.nav-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin-left: 30px;
+    font-size: 15px;
+}
+
+.nav-links a:hover {
+    color: #fff;
+}
+
+
+/* =========================== */
+
+
+/* PAGE WRAPPER / LAYOUT */
+
+
+/* =========================== */
+
+.page-wrapper {
+    padding-top: 130px;
+    display: flex;
+    justify-content: center;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+
+/* =========================== */
+
+
+/* MAIN CARD CONTAINERS */
+
+
+/* =========================== */
+
+.card,
+.feature-card {
+    background: white;
+    padding: 40px 25px;
+    border-radius: 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+    animation: rise 0.7s ease;
+}
+
+.card:hover,
+.feature-card:hover {
+    transform: translateY(-8px);
+}
+
+.card .icon,
+.feature-card .icon {
+    width: 60-65px;
+    height: 60px;
+    background: #ecfdf5;
+    color: #10b981;
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    margin: 0 auto 20px;
+    transition: 0.3s ease;
+}
+
+
+/* =========================== */
+
+
+/* TYPOGRAPHY */
+
+
+/* =========================== */
+
+h1,
+h2 {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 35px;
+    font-size: 16px;
+}
+
+
+/* =========================== */
+
+
+/* INPUTS & BUTTONS */
+
+
+/* =========================== */
+
+input {
+    width: 100%;
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 18px;
+    font-size: 15px;
+    transition: 0.2s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: white;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 40px rgba(79, 70, 229, 0.4);
+}
+
+
+/* =========================== */
+
+
+/* PAYMENT BOXES */
+
+
+/* =========================== */
+
+.payment-box {
+    background: #f8fafc;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid #e2e8f0;
+    transition: 0.25s ease;
+}
+
+.payment-box:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+.payment-box h3 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.payment-box pre {
+    font-family: inherit;
+    white-space: pre-wrap;
+    color: #475569;
+}
+
+
+/* =========================== */
+
+
+/* LIGHT SECTION & STATS */
+
+
+/* =========================== */
+
+.light-section {
+    background: #f8fafc;
+    padding: 80px 20px;
+}
+
+.stats-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-bottom: 80px;
+    text-align: center;
+}
+
+.stat {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+}
+
+.stat h2 {
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.stat p {
+    color: #64748b;
+}
+
+
+/* =========================== */
+
+
+/* WHY CHOOSE US / FEATURES */
+
+
+/* =========================== */
+
+.features {
+    margin-top: 80px;
+    text-align: center;
+    padding: 0 10px;
+}
+
+.features h2 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.features .sub {
+    color: #64748b;
+    max-width: 500px;
+    margin: 0 auto 50px;
+}
+
+.feature-grid {
+    display: grid;
+    gap: 30px;
+    max-width: 900px;
+    margin: auto;
+}
+
+
+/* ANIMATIONS */
+
+
+/* =========================== */
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =========================== */
+
+
+/* MEDIA QUERIES */
+
+
+/* =========================== */
+
+@media(min-width: 768px) {
+    .stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* Section wrapper */
+
+.brands-section {
+    padding: 60px 20px;
+    background: #ffffff;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+
+/* Container */
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+
+/* Title & subtitle */
+
+.section-title {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #1f2937;
+}
+
+.section-subtitle {
+    font-size: 18px;
+    color: #6b7280;
+    margin-bottom: 40px;
+}
+
+
+/* Grid */
+
+.brands-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 24px;
+}
+
+
+/* Brand cards */
+
+.brand-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 30px;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+/* Hover effect */
+
+.brand-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+
+/* Active (green border like Xbox) */
+
+.brand-card.active {
+    border: 2px solid #22c55e;
+}
+
+
+/* Logos */
+
+.brand-card img {
+    max-width: 80px;
+    max-height: 80px;
+    object-fit: contain;
+}
+
+
+/* Placeholder cards */
+
+.brand-card.placeholder {
+    font-size: 28px;
+    color: #9ca3af;
+    font-weight: 600;
+}
+
+
+/* =========================
+   HOME CTA (SCOPED)
+========================= */
+
+.home-cta {
+    background-color: #0b8f6a;
+    padding: 120px 20px;
+    text-align: center;
+}
+
+.home-cta-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.home-cta-title {
+    font-size: 44px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 28px;
+}
+
+.home-cta-text {
+    font-size: 22px;
+    color: #dff5ee;
+    line-height: 1.7;
+    margin-bottom: 55px;
+}
+
+.home-cta-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    align-items: center;
+}
+
+.home-cta-btn {
+    width: 300px;
+    padding: 18px 32px;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+
+/* Primary button */
+
+.home-cta-btn.primary {
+    background-color: #ffffff;
+    color: #0b8f6a;
+}
+
+
+/* Secondary button */
+
+.home-cta-btn.secondary {
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    color: #ffffff;
+    background: transparent;
+}
+
+
+/* Hover effects */
+
+.home-cta-btn.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+}
+
+.home-cta-btn.secondary:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+
+/* Desktop layout */
+
+@media (min-width: 640px) {
+    .home-cta-actions {
+        flex-direction: row;
+        justify-content: center;
+    }
+}
+
+
+/* ===== Modern Footer ===== */
+
+.footer {
+    position: relative;
+    background: linear-gradient(160deg, #0f172a, #020617);
+    color: #e5e7eb;
+    padding-top: 120px;
+    margin-top: 120px;
+}
+
+
+/* Curved top shape */
+
+.footer-wave {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    background: radial-gradient(circle at top left, #4f46e5, #0f172a);
+    border-bottom-left-radius: 50% 45%;
+    border-bottom-right-radius: 50% 45%;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+
+/* Card look */
+
+.footer-card {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(14px);
+    padding: 32px;
+    border-radius: 22px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: transform 0.3s ease;
+}
+
+.footer-card:hover {
+    transform: translateY(-6px);
+}
+
+.footer-card h3,
+.footer-card h4 {
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.footer-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #cbd5f5;
+}
+
+
+/* Links */
+
+.footer-card ul {
+    list-style: none;
+}
+
+.footer-card li {
+    margin-bottom: 12px;
+}
+
+.footer-card a {
+    color: #cbd5f5;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.footer-card a:hover {
+    color: #38bdf8;
+}
+
+.newsletter-form {
+    margin-top: 18px;
+    display: flex;
+    gap: 12px;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    font-size: 14px;
+}
+
+.newsletter-form button {
+    background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+    color: #020617;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+footer {
+    display: block !important;
+    min-height: 300px !important;
+    background: red !important;
+}

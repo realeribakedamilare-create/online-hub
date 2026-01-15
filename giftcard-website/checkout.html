@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Giftify</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: #f8fafc;
+            color: #0f172a;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        /* Consistent Nav */
+        
+        .shop-nav {
+            background: #0f172a;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+        
+        .logo {
+            font-weight: 800;
+            font-size: 20px;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            background: #10b981;
+            padding: 4px 8px;
+            border-radius: 8px;
+            margin-right: 5px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 40px 20px;
+        }
+        
+        .box {
+            background: white;
+            max-width: 450px;
+            margin: 0 auto;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+        
+        h3 {
+            margin-bottom: 20px;
+            font-size: 22px;
+            font-weight: 800;
+        }
+        
+        .summary {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            border-left: 4px solid #10b981;
+        }
+        
+        .summary b {
+            color: #10b981;
+            font-size: 18px;
+        }
+        
+        .method {
+            border: 2px solid #e2e8f0;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        
+        .method:hover {
+            border-color: #10b981;
+            background: #f0fdf4;
+        }
+        
+        .method input {
+            margin-right: 15px;
+            accent-color: #10b981;
+        }
+        
+        .icon-img {
+            width: 24px;
+            height: 24px;
+            margin-right: 12px;
+        }
+        
+        .cash-icon {
+            width: 24px;
+            height: 24px;
+            background: #00d632;
+            color: white;
+            text-align: center;
+            line-height: 24px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 14px;
+            margin-right: 12px;
+        }
+        
+        .btn {
+            width: 100%;
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+        }
+        
+        .btn:hover {
+            background: #059669;
+            transform: translateY(-1px);
+        }
+        /* Consistent Footer */
+        
+        .footer {
+            background: #0f172a;
+            color: white;
+            padding: 40px 5%;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .footer-links {
+            margin-bottom: 20px;
+        }
+        
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="shop-nav">
+        <a href="index.html" class="logo"><span>🎁</span> Giftify</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="box">
+            <h3>Secure Checkout</h3>
+            <div class="summary">
+                Product: <span id="p-name" style="font-weight:bold;">Loading...</span><br> Total: <b id="p-price">...</b>
+            </div>
+
+            <p style="font-size: 12px; font-weight: 700; color: #64748b; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Select Payment Method:</p>
+
+            <label class="method">
+                <input type="radio" name="pay" value="Bitcoin/USDT">
+                <img src="https://cdn-icons-png.flaticon.com/512/5968/5968260.png" class="icon-img">
+                <span>Bitcoin / USDT</span>
+            </label>
+
+            <label class="method">
+                <input type="radio" name="pay" value="PayPal">
+                <img src="https://cdn-icons-png.flaticon.com/512/174/174861.png" class="icon-img">
+                <span>PayPal</span>
+            </label>
+
+            <label class="method">
+                <input type="radio" name="pay" value="CashApp">
+                <div class="cash-icon">$</div>
+                <span>Cash App</span>
+            </label>
+
+            <button class="btn" onclick="startWhatsApp()">Complete Order via WhatsApp</button>
+            <p style="text-align: center; font-size: 12px; color: #94a3b8; margin-top: 15px;">🔒 Secured by Giftify Encryption</p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="status.html">Order Status</a>
+        </div>
+        <p style="font-size: 13px; color: #64748b;">&copy; 2026 Giftify. All rights reserved.</p>
+    </footer>
+
+    <script>
+        window.onload = function() {
+            var savedName = localStorage.getItem('selectedProduct');
+            var savedPrice = localStorage.getItem('selectedPrice');
+
+            if (savedName && savedPrice) {
+                document.getElementById('p-name').innerHTML = savedName;
+                document.getElementById('p-price').innerHTML = savedPrice;
+            } else {
+                document.getElementById('p-name').innerHTML = "No item selected";
+            }
+        };
+
+        function startWhatsApp() {
+            var methods = document.getElementsByName('pay');
+            var selected = "";
+            for (var i = 0; i < methods.length; i++) {
+                if (methods[i].checked) {
+                    selected = methods[i].value;
+                }
+            }
+
+            if (selected == "") {
+                alert("Please select a payment method!");
+                return;
+            }
+
+            var phone = "2348122241066";
+            var pName = document.getElementById('p-name').innerHTML;
+            var pPrice = document.getElementById('p-price').innerHTML;
+
+            var text = "Hello Giftify! 👋%0A%0AI want to buy: " + pName + "%0AAmount: " + pPrice + "%0APayment Method: " + selected + "%0A%0APlease provide details for payment.";
+            var url = "https://wa.me/" + phone + "?text=" + text;
+
+            window.location.href = url;
+        }
+    </script>
+</body>
+
+</html>
